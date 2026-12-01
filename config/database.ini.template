@@ -1,6 +1,6 @@
 [postgresql]
 db_host=localhost
-db_port=5409 
+db_port=5410
 db_name=sistinum_db_postgis
 db_user=postgres
 db_password=postgres

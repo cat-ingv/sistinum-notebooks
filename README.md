@@ -38,7 +38,7 @@ The Experiment datataset, including *Metadata Schema* and *Simulation Data*, is 
 Clone the repository locally:
 
 ```bash
-> git clone git@gitlab.rm.ingv.it:cat/dataset-catania-siracusa.git
+> git clone https://github.com/cat-ingv/sistinum-notebooks.git
 ```
 
 ### Access to Simulation Data Lake (SDL)
@@ -88,7 +88,7 @@ using the last version of the experiment and set as output the full path (includ
 Next, we can restore the metadataschema in the postgreSQL:
   1. starts a PostgreSQL database with PostGIS in a Docker container
      ```
-     > docker run -p 5409:5432 --rm --name sistinum-postgres -e POSTGRES_PASSWORD=postgres -d postgis/postgis:15-3.3
+     > docker run -p 5410:5432 --rm --name sistinum-postgres -e POSTGRES_PASSWORD=postgres -d postgis/postgis:15-3.3
      ```
   2. copy the backup file into the Docker container:
      ```
