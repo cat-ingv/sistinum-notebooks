@@ -47,8 +47,8 @@ In order to access the SDL we use the Simulation Datalake Control *sdlctl* which
 
 First create a conda Python environment and install the *sdlctl*. From the conda virtual environment:
 ```
-> conda create -n betanti_env python=3.12
-> conda activate betanti_env
+> conda create -n sistinum_env python=3.12
+> conda activate sistinum_env
 > pip install sdlctl --index-url https://gitlab.hpc.cineca.it/api/v4/projects/1647/packages/pypi/simple
 ```
 
@@ -88,15 +88,15 @@ using the last version of the experiment and set as output the full path (includ
 Next, we can restore the metadataschema in the postgreSQL:
   1. starts a PostgreSQL database with PostGIS in a Docker container
      ```
-     > docker run -p 5409:5432 --rm --name betanti-postgres -e POSTGRES_PASSWORD=postgres -d postgis/postgis:15-3.3
+     > docker run -p 5409:5432 --rm --name sistinum-postgres -e POSTGRES_PASSWORD=postgres -d postgis/postgis:15-3.3
      ```
   2. copy the backup file into the Docker container:
      ```
-     > docker cp [/path/to/exp_metadata_db.dump] betanti-postgres:/tmp/exp_metadata_db.dump
+     > docker cp [/path/to/exp_metadata_db.dump] sistinum-postgres:/tmp/exp_metadata_db.dump
      ```
   3. Access the container as postgres user and restore the DB from the dump file (it may take some minute):
      ```
-     > docker exec -u postgres -it betanti-postgres bash
+     > docker exec -u postgres -it sistinum-postgres bash
      > pg_restore -U postgres -C -d postgres /tmp/exp_metadata_db.dump
      > exit
      ```
@@ -106,7 +106,7 @@ Next, we can restore the metadataschema in the postgreSQL:
 > ```
 > [postgresql]
 > host=localhost
-> database=betanti_db_postgis
+> database=sistinum_db_postgis
 > user=postgres
 > password=postgres
 > ```
@@ -122,7 +122,7 @@ Alternatively, one can restore the PostgreSQL database using Singularity, check 
 Activate the virtual environment and install all the python dependencies listed in *./requirements.txt*
 
 ```bash
-> cd betanti_env
+> cd sistinum_env
 > pip install -r requirements.txt
 ```
 
@@ -206,5 +206,4 @@ Additionally, we provide a second notebook (*flowdepth_hazard_curves.ipynb*) to 
 
 We provide a notebook for performing Probabilistic Tsunami Risk Assessment (PTRA) through hazard–vulnerability convolution as implemented in the European Tsunami Risk Service (ETRiS). Namely, tsunami hazard curves are convolved with vulnerability functions to estimate conditional loss exceedance probabilities and Loss Exceedance Curves (LECs).
 
-The notebook directly uses the hazard curves obtained from the Importance Sampling in Use Case 7. Make sure to run the Use Case 7 notebooks first to generate the required input files.
-
+The notebook does not need either the metadata schema or SDL but directly uses the hazard curves obtained from the Importance Sampling in Use Case 7. Make sure to run the Use Case 7 notebooks first to generate the required input files, though sample files are also provided.
