@@ -2,7 +2,7 @@
 
 ## Description
 
-<p> Official repository of notebooks for Be-TANTI (BEnchmarking and Training dataset for Numerical modelling of Tsunami Inundation): exploratory data analysis, sensitivity analysis, and statistical and machine learning modelling. 
+<p> Official repository of notebooks for SiSTINUM (Site-Specific Tsunami Inundation NUmerical Modelling dataset for benchmarking and training): exploratory data analysis, sensitivity analysis, and statistical and machine learning modelling. 
 
 The notebooks are designed to query a local PostgreSQL database containing metadata included in the experiment and use the APIs provided by the Simulation Data Lake (SDL) to download from there the simulation files required for the analysis.
 
