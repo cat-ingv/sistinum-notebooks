@@ -56,7 +56,7 @@ The **SIMULATION＿SETUP** sub-folder contains the input files common to all sim
 - **med09174＿BS＿probs99.csv** & **med09174＿PS＿probs99.csv**: CSV files storing 1000 annual occurrence rate realizations per scenario across epistemic uncertainty models for BS and PS events at Siracusa
 - **bati/**: Topo-bathymetric grids in NetCDF format, including the regional propagation grid (**grid0.grd**, 640 m) and the nested local grids (A, B, C at 160 m, 40 m, and 10 m) for Catania (**＿CT**) and Siracusa (**＿SR**)
 
-The **BS＿001**–**BS＿009/** and **PS＿001**–**PS＿009** sub-folders group the simulations by seismicity type (BS/PS) and Manning's friction coefficient (001-009). Each contains one sub-folder per earthquake scenario—named after its source parameters—storing four files:
+The **BS＿001**–**BS＿009** and **PS＿001**–**PS＿009** sub-folders group the simulations by seismicity type (BS/PS) and Manning's friction coefficient (001-009). Each contains one sub-folder per earthquake scenario—named after its source parameters—storing four files:
 - **parfile.txt**: Simulation-specific input parameter file in text format
 - **C＿CT.nc** & **C＿SR.nc**: NetCDF files containing the topo-bathymetric deformation and maximum values of wave amplitude, velocity modulus, and momentum flux on the innermost 10 m-resolution grids for Catania and Siracusa, respectively
 - **grid0＿ts.nc**: NetCDF file storing the 4-hour time series (sampled every 30 s) of surface elevation (eta) and horizontal velocity components (ux, uy) at all 8480 locations in **ts.dat**
