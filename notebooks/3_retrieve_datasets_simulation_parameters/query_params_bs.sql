@@ -34,7 +34,8 @@ sr_params_ps as (
 		params.strike,
 		params.dip,
 		params.rake,
-		params.slip as slip
+		params.slip as slip,
+		params.avg_rate
 	from parameters_v1 as params
    where
       params.seismicity_type = 'BS'

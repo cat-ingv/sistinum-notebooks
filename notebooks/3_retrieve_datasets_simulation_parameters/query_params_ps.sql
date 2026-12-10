@@ -31,7 +31,8 @@ sr_params_ps as (
       params.mesh_fault_rake_uniform,
       params.mesh_fault_slip_avg,
       ST_AsText(params.mesh_fault) as mesh_fault,
-      mesh_fault_slip_distr as mesh_slip
+      params.mesh_fault_slip_distr as mesh_slip,
+      params.avg_rate
 	from parameters_v1 as params
    where
       params.seismicity_type = 'PS'
